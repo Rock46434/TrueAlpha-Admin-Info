@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TrueAlpha HimSelf - Games Zone</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Safi na za Kisasa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           MODERN CLEAN PREMIUM THEME CONFIGURATION
+           ========================================================================== */
+        :root {
+            --bg-main: #070a1e;
+            --card-bg: rgba(18, 24, 52, 0.65);
+            --primary-glow: #a155e8;
+            --secondary-glow: #ff5e7e;
+            --whatsapp-brand: #25d366;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-style: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 1. SEAMLESS 3-SECOND LOADER */
+        #system-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #070a1e;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+
+        .loader-bar-wrapper {
+            width: 140px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .loader-bar-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            box-shadow: 0 0 10px var(--primary-glow);
+            animation: startLoading 3s linear forwards;
+        }
+
+        @keyframes startLoading { to { width: 100%; } }
+
+        .loader-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            opacity: 0.8;
+        }
+
+        /* 2. RE-DESIGNED BRAND NEW HEADER (TRUEALPHA HIMSELF) */
+        .header-navigation {
+            background: rgba(7, 10, 30, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: var(--border-style);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main-brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .main-brand span {
+            color: var(--primary-glow);
+            background: linear-gradient(45deg, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navigation-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            list-style: none;
+            width: 100%;
+            max-width: 460px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 4px;
+            border-radius: 30px;
+            border: var(--border-style);
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-link {
+            display: block;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 10px 4px;
+            border-radius: 25px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        /* Tab Active State */
+        .tab-link.active-tab {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, #7b2cbf 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(161, 85, 232, 0.25);
+        }
+
+        /* 3. MULTI-PAGE SECTION SYSTEM WITH 100% RELIABLE ANIMATION */
+        .app-pages-container {
+            flex: 1;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 25px 16px;
+        }
+
+        .app-page {
+            display: none; /* Inaficha kurasa zisizotumika */
+        }
+
+        /* Uhakika 100% wa Animation ya Kisasa Muda Wote */
+        .app-page.current-page {
+            display: block;
+            animation: modernFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modernFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.97) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* PAGE TITLE STYLES */
+        .page-heading {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-heading i {
+            color: var(--secondary-glow);
+        }
+
+        /* 4. CLEAN CARD DESIGN */
+        .info-card {
+            background: var(--card-bg);
+            border: var(--border-style);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .info-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 5. SMOOTH INTERACTIVE ACCORDION FOR FAQ */
+        .simple-faq {
+            border: var(--border-style);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.01);
+            transition: background 0.3s ease;
+        }
+
+        .faq-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 16px;
+            text-align: left;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-btn i {
+            color: var(--primary-glow);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.85rem;
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-body p {
+            padding: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .simple-faq.open {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(161, 85, 232, 0.3);
+        }
+
+        .simple-faq.open .faq-btn i {
+            transform: rotate(180deg);
+            color: var(--secondary-glow);
+        }
+        
+        .simple-faq.open .faq-body {
+            max-height: 350px; /* Nafasi ya kutosha kwa majibu marefu */
+        }
+
+        /* 6. ADMIN USER EXPERIENCE DESIGN */
+        .profile-container {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            background: linear-gradient(135deg, var(--secondary-glow), var(--primary-glow));
+            border-radius: 50%;
+            margin: 0 auto 18px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(161, 85, 232, 0.35);
+        }
+
+        .profile-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            font-size: 0.8rem;
+            color: var(--secondary-glow);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .profile-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* DUAL WHATSAPP ACTIONS CONTROLS */
+        .action-buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-chat-direct {
+            background-color: var(--whatsapp-brand);
+            color: #070a1e;
+        }
+
+        .btn-chat-direct:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            transform: translateY(-1.5px);
+        }
+
+        .btn-channel-follow {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 2px solid var(--whatsapp-brand);
+            color: #fff;
+        }
+
+        .btn-channel-follow:hover {
+            background-color: var(--whatsapp-brand);
+            color: #070a1e;
+            transform: translateY(-1.5px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        /* LIVE STATUS UTILITY SYSTEM */
+        .utility-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .utility-item {
+            background: rgba(255, 255, 255, 0.01);
+            border: var(--border-style);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .utility-item .title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .utility-item .status {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--whatsapp-brand);
+        }
+
+        /* 7. MODERN FOOTER */
+        .main-footer {
+            text-align: center;
+            padding: 30px 16px;
+            border-top: var(--border-style);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+            line-height: 1.5;
+        }
+
+        /* RESPONSIVE LAYOUT FOR LAPTOPS/TABLETS */
+        @media (min-width: 768px) {
+            .header-navigation {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 20px 8%;
+            }
+            .navigation-tabs { margin: 0; }
+            .utility-grid { grid-template-columns: repeat(3, 1fr); }
+            .action-buttons-group { flex-direction: row; }
+            .action-btn { flex: 1; }
+            .page-heading { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3-SECOND LOADER -->
+    <div id="system-loader">
+        <div class="loader-bar-wrapper">
+            <div class="loader-bar-progress"></div>
+        </div>
+        <div class="loader-title">TRUEALPHA GAMES ZONE</div>
+    </div>
+
+    <!-- HEADER NAVIGATION (NEW VISUAL STYLE) -->
+    <header class="header-navigation">
+        <a href="#" class="main-brand">TrueAlpha HimSelf <span>Games Zone</span></a>
+        <ul class="navigation-tabs">
+            <li class="tab-item">
+                <a class="tab-link active-tab" onclick="switchPage('about-page')">Kuhusu Sisi</a>
+            </li>
+            <li class="tab-item">
+                <a class="tab-link" onclick="switchPage('faq-page')">Maswali ya Watu</a>
+            </li>
+            <li class="tab-item">
+                <a class="tab-link" onclick="switchPage('admin-page')">Msimamizi Mkuu</a>
+            </li>
+        </ul>
+    </header>
+
+    <!-- APP PAGES HOLDER -->
+    <main class="app-pages-container">
+
+        <!-- 1. PAGE: ABOUT (KUHUSU SISI) -->
+        <section id="about-page" class="app-page current-page">
+            <div class="page-heading">
+                <i class="fa-solid fa-circle-info"></i>
+                <h2>𝐊𝐮𝐡𝐮𝐬𝐮 𝐉𝐮𝐤𝐰𝐚𝐚</h2>
+            </div>
+            
+            <div class="info-card">
+                <h3>Lengo Letu Kuu</h3>
+                <p>TrueAlpha Games Zone ni jukwaa maalum lililotengenezwa kurahisisha upatikanaji wa michezo (games) ya simu ya kiwango cha juu. Kazi yetu ni kuhakikisha unapata game unalolipenda kwa urahisi, usalama na kwa haraka zaidi.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Makundi ya Michezo</h3>
+                <p>Kwenye mfumo wetu, tumegawanya michezo katika sehemu mbili rahisi: Michezo ya Bure (Free Games) ambayo unaweza kupakua moja kwa moja bila gharama yoyote, na Michezo ya Lipia (Premium Games) ambayo inahitaji mchango mdogo ili kuifungua.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Jinsi Mfumo Unavyofanya Kazi</h3>
+                <p>Kila game linakuja na njia rahisi za kupakua files zote muhimu kama APK, OBB, au DATA. Mfumo wetu unahakikisha files zote ziko salama na hazitadhuru simu yako kabisa.</p>
+            </div>
+        </section>
+
+        <!-- 2. PAGE: FAQ (MASWALI NA MAJIBU YA MUHIMU ZAIDI) -->
+        <section id="faq-page" class="app-page">
+            <div class="page-heading">
+                <i class="fa-solid fa-comments"></i>
+                <h2>𝐌𝐚𝐬𝐰𝐚𝐥𝐢 𝐧𝐚 𝐌𝐚𝐣𝐢𝐛𝐮</h2>
+            </div>
+
+            <!-- Swali 1 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Nikilipia game la Premium, nitalipata wapi? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Baada ya kufanya malipo na kutuma taarifa ya muamala wako, msimamizi wa mfumo atakagua maelezo uliyotuma. Akishaidhinisha na kuruhusu, game husika litafunguka mara moja na utaweza kulipakua ndani ya programu yetu bila vikwazo vyovyote.</p>
+                </div>
+            </div>
+
+            <!-- Swali 2 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Je, michezo yote ni salama kwa simu yangu? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Ndio kabisa. Michezo yote inayowekwa kwenye jukwaa hili inakaguliwa kwa kina na kuhakikiwa na TrueAlpha HimSelf kabla ya kuwekwa hadharani, ili kulinda usalama na ulinzi wa simu zenu dhidi ya virusi au uharibifu wa aina yoyote.</p>
+                </div>
+            </div>
+
+            <!-- Swali 3 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Inachukua muda gani kwa game la Premium kufunguka baada ya kulipia? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Muda wa kukagua na kuidhinisha miamala ni mfupi sana. Kawaida inachukua kati ya dakika 1 hadi 5 tu baada ya kuwasilisha maelezo yako vizuri, na game lako litakuwa tayari kupakuliwa.</p>
+                </div>
+            </div>
+
+            <!-- Swali 4 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Ninasakinisha (Install) vipi michezo yenye faili za OBB au DATA? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Ni rahisi: Baada ya kupakua files zote, sakinisha kwanza faili la APK. Kisha chukua folda la OBB au DATA ulilolipata, lihamasishe au liweke (Paste) ndani ya folda la Android/obb au Android/data kwenye kumbukumbu ya simu yako kabla ya kufungua game.</p>
+                </div>
+            </div>
+
+            <!-- Swali 5 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Mbona baadhi ya magame makubwa yanafungaga yenyewe (Crash) nikifungua? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Tatizo hili hutokea mara nyingi kama faili la OBB halikuwekwa sehemu sahihi, au kama RAM ya simu yako imejaa sana. Hakikisha umeiweka folda la OBB vizuri, na funga programu zingine za nyuma kabla ya kuwasha mchezo huo.</p>
+                </div>
+            </div>
+
+            <!-- Swali 6 -->
+            <div class="simple-faq">
+                <button class="faq-btn" onclick="toggleAccordion(this)">
+                    Nifanye nini nikipata shida wakati wa kupakua au kufanya malipo? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-body">
+                    <p>Ikitokea umepata changamoto yoyote ile ya kiufundi, nenda kwenye ukurasa wa "Msimamizi Mkuu" kisha bonyeza kitufe cha WhatsApp ili kuongea na msimamizi mkuu moja kwa moja kwa msaada wa haraka na wa karibu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PAGE: ADMIN (MSIMAMIZI MKUU) -->
+        <section id="admin-page" class="app-page">
+            <div class="page-heading">
+                <i class="fa-solid fa-user-tie"></i>
+                <h2>𝐖𝐚𝐬𝐢𝐟𝐮 𝐰𝐚 𝐌𝐬𝐢𝐦𝐚𝐦𝐢𝐳𝐢</h2>
+            </div>
+
+            <div class="info-card" style="padding-top: 35px;">
+                <div class="profile-container">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="profile-name">TrueAlpha HimSelf</div>
+                    <div class="profile-role">Mmiliki na Msanidi Mkuu</div>
+                    
+                    <p class="profile-description">
+                        Habari! Mimi ndiye mmiliki, mtengenezaji na msimamizi mkuu wa TrueAlpha Games Zone. Ninasimamia mifumo yote ya jukwaa hili kuhakikisha kuwa michezo yote inafanya kazi vizuri, miamala yenu iko salama na mnapata huduma bora bila usumbufu wowote.
+                    </p>
+
+                    <!-- DIRECT DUAL WHATSAPP CHANNELS LINK INTEGRATED -->
+                    <div class="action-buttons-group">
+                        <!-- Chat Direct -->
+                        <a href="https://wa.me/255651675994?text=Habari%20TrueAlpha%20HimSelf,%20naomba%20msaada%20kuhusu%20Games%20Zone." target="_blank" class="action-btn btn-chat-direct">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> ONGEA NA ADMIN KWA MSAADA
+                        </a>
+                        <!-- Follow Channel Direct Link Included -->
+                        <a href="https://whatsapp.com/channel/0029VbBWNXqFcovycqk4WG2F" target="_blank" class="action-btn btn-channel-follow">
+                            <i class="fa-solid fa-bell"></i> FUATILIA CHANNEL YETU RASMI
+                        </a>
+                    </div>
+
+                    <!-- Live Platform Status Summary -->
+                    <div class="utility-grid">
+                        <div class="utility-item">
+                            <span class="title">Mfumo wa Database</span>
+                            <span class="status">IMEUNGANISHA</span>
+                        </div>
+                        <div class="utility-item">
+                            <span class="title">Ulinzi wa Tovuti</span>
+                            <span class="status" style="color: var(--primary-glow);">IMARA</span>
+                        </div>
+                        <div class="utility-item">
+                            <span class="title">Huduma ya Malipo</span>
+                            <span class="status">TAYARI</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <p>&copy; 2026 TrueAlpha Games Zone. Haki zote zimehifadhiwa.<br>Imetengenezwa na Kusimamiwa na TrueAlpha HimSelf.</p>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE (SPA ACCORDION AND SYSTEM TIMER) -->
+    <script>
+        // 1. TIMED SYSTEM LOADER (3 SECONDS COOLDOWN)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('system-loader');
+                if(loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.visibility = 'hidden';
+                    }, 400);
+                }
+            }, 3000); 
+        });
+
+        // 2. ULTRA-RELIABLE PAGE SWITCHING ENGINE
+        function switchPage(pageId) {
+            // Ficha ukurasa uliokuwa wazi
+            const activePage = document.querySelector('.app-page.current-page');
+            if(activePage) {
+                activePage.classList.remove('current-page');
+            }
+
+            // Onyesha ukurasa mpya uliochaguliwa
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.classList.add('current-page');
+            }
+
+            // Weka alama ya Active kwenye menu husika
+            const tabs = document.querySelectorAll('.tab-link');
+            tabs.forEach(tab => tab.classList.remove('active-tab'));
+            
+            const clickedTab = event.currentTarget;
+            clickedTab.classList.add('active-tab');
+
+            // Rudisha kioo juu kwa usalama na muonekano mzuri
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 3. SMOOTH ACCORDION LOGIC FOR FAQ
+        function toggleAccordion(button) {
+            const currentFaq = button.parentElement;
+            const isOpen = currentFaq.classList.contains('open');
+
+            // Funga maswali yote kwanza kwa ajili ya usafi wa ukurasa
+            document.querySelectorAll('.simple-faq').forEach(faq => {
+                faq.classList.remove('open');
+            });
+
+            // Kama halikuwa wazi, lifungue mara moja
+            if (!isOpen) {
+                currentFaq.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
